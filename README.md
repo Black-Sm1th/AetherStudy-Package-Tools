@@ -9,6 +9,13 @@
 - `AetherStudy-Government-OneClick-Package.cmd`：政务版本快速打包。
 - `AetherStudy-Government-Full-Release-Package.cmd`：政务版本完整打包。
 
+影像版打包入口：
+
+- AetherStudy-Imaging-OneClick-Package.cmd：影像版本快速打包。
+- AetherStudy-Imaging-Full-Release-Package.cmd：影像版本完整打包。
+
+也可在 PowerShell 中执行 package-all.ps1 -Edition Imaging。影像版使用客户端工程的 CONFIG+=edition_imaging，安装包文件名以 AetherStudy-Imaging-Setup- 开头。快速脚本按影像版本独立的源码指纹复用或重建后端/客户端；完整脚本重建两者并使用最大压缩。影像版输出到 output-imaging，客户端构建目录、安装载荷和版本计数缓存均与主版本、政务版本隔离。
+
 ## 目录
 
 - `package-all.ps1`：完整打包流程。
@@ -39,21 +46,25 @@
 ```powershell
 .\package-all.ps1 -Edition Main
 .\package-all.ps1 -Edition Government
+.\package-all.ps1 -Edition Imaging
 ```
 
-主版本安装包输出到 `output`，政务版本输出到 `output-government`。两个版本使用独立的客户端构建目录、安装载荷和快速打包缓存。
+主版本安装包输出到 `output`，政务版本输出到 `output-government`，影像版本输出到 `output-imaging`。三个版本使用独立的客户端构建目录、安装载荷和快速打包缓存。
 
 完整打包会依次执行后端 `pnpm install`、`pnpm build`、生产包生成、客户端构建和安装器编译。
 
 ## 安装包命名
+
+影像版首包命名示例：AetherStudy-Imaging-Setup-1.2.3-1-x64.exe。影像版拥有独立的打包计数状态。
 
 安装包版本取自客户端 `updatecontroller.cpp` 中的客户端版本号，末尾用横杠追加当前客户端版本的打包次数，不再使用日期。例如客户端版本为 `v1.2.3` 时：
 
 - 主版本第一次打包：`AetherStudy-Setup-1.2.3-1-x64.exe`
 - 主版本第二次打包：`AetherStudy-Setup-1.2.3-2-x64.exe`
 - 政务版第一次打包：`AetherStudy-Government-Setup-1.2.3-1-x64.exe`
+- 影像版第一次打包：`AetherStudy-Imaging-Setup-1.2.3-1-x64.exe`
 
-客户端版本发生变化后，打包次数从 `-1` 重新开始；主版本和政务版本分别计数。
+客户端版本发生变化后，打包次数从 `-1` 重新开始；主版本、政务版本和影像版本分别计数。
 
 ## 自动更新安装
 

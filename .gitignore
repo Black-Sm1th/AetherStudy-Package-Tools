@@ -4,12 +4,15 @@
 /outputs/
 /package/client/
 /package/client-government/
+/package/client-imaging/
 
 # Temporary client copies and build products
 /client-source-current/
 /client-source-government/
+/client-source-imaging/
 /client-build-current/
 /client-build-government/
+/client-build-imaging/
 
 # Local package caches and logs
 /cache/

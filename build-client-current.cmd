@@ -12,9 +12,13 @@ if /i "%EDITION%"=="Main" (
   set "CLIENT_SOURCE=client-source-government"
   set "CLIENT_BUILD=client-build-government"
   set "QMAKE_EDITION_ARG=CONFIG+=edition_government"
+) else if /i "%EDITION%"=="Imaging" (
+  set "CLIENT_SOURCE=client-source-imaging"
+  set "CLIENT_BUILD=client-build-imaging"
+  set "QMAKE_EDITION_ARG=CONFIG+=edition_imaging"
 ) else (
   echo Unsupported client edition: %EDITION%
-  echo Expected Main or Government.
+  echo Expected Main, Government, or Imaging.
   exit /b 2
 )
 
