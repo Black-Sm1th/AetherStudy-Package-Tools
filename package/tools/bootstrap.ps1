@@ -259,7 +259,7 @@ try {
     Write-Step "停止旧 Gateway 进程"
     Stop-PreviousGateway -Port $gatewayPort
 
-    Write-Step "部署 MedBuddy 预构建生产运行时"
+    Write-Step "部署 Aether Study 预构建生产运行时"
     Invoke-Checked -FilePath $nodePath -ArgumentList @(
         $deployScript,
         "--config", $deployConfigPath,
@@ -280,7 +280,7 @@ try {
     # restart 属冗余，且会与 deploy 的 install --force 撞在服务过渡态、触发 nssm 的 STOP_PENDING
     # 报错把服务留在 stopped，故移除。真需重启的场景由 config-watch/服务自身负责。
 
-    Write-Step "写入 Aether study 客户端连接配置"
+    Write-Step "写入 Aether Study 客户端连接配置"
     $clientConfigPath = Join-Path $DataRoot "AppData\config\config.json"
     if (Test-Path -LiteralPath $clientConfigPath) {
         $clientConfig = Get-Content -LiteralPath $clientConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -327,7 +327,7 @@ try {
     }
 
     Write-Host ""
-    Write-Host "Aether study 和 MedBuddy 生产服务安装完成。" -ForegroundColor Green
+    Write-Host "Aether Study production service installation completed." -ForegroundColor Green
     exit 0
 } catch {
     Write-Host ""

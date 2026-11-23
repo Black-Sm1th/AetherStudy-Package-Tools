@@ -375,9 +375,45 @@ try {
     # may be required or copied by the Windows packaging pipeline.
     Assert-Path (Join-Path $BackendPackage 'dist\extensions\kb\node_modules\@lancedb\lancedb-win32-x64-msvc\lancedb.win32-x64-msvc.node') 'Bundled KB LanceDB native runtime'
     Assert-CleanPiEmbeddedBundles -DistRoot (Join-Path $BackendPackage 'dist')
-    # Keep the installer bootstrap synchronized with the backend source. A stale desktop copy once
-    # reintroduced an immediate gateway restart and caused SERVICE_PAUSED on clean installations.
+    # Keep installer deployment behavior synchronized with the backend source, but normalize only
+    # its installer-facing product labels. Tenant/backend identifiers and backend source files are
+    # left untouched.
     Copy-Item -LiteralPath $BackendBootstrap -Destination $InstallerBootstrap -Force
+    $installerBootstrapText = [System.IO.File]::ReadAllText($InstallerBootstrap)
+    $installerBootstrapText = $installerBootstrapText.Replace('MedBuddy', 'Aether Study').Replace('Aether study', 'Aether Study')
+    $installerBootstrapText = [regex]::Replace(
+        $installerBootstrapText,
+        '(?m)^\s*Write-Host\s+"Aether Study[^"]*"[^\r\n]*$',
+        '    Write-Host "Aether Study production service installation completed." -ForegroundColor Green'
+    )
+    $installerBootstrapText = [regex]::Replace(
+        $installerBootstrapText,
+        '(?m)^\s*Write-Host\s+"[^"]*MedBuddy[^"]*"[^\r\n]*$',
+        '    Write-Host "Aether Study production service installation completed." -ForegroundColor Green'
+    )
+    # Windows PowerShell 5.1 requires a BOM to decode UTF-8 Chinese correctly.
+    $utf8WithBom = New-Object System.Text.UTF8Encoding($true)
+    [System.IO.File]::WriteAllText($InstallerBootstrap, $installerBootstrapText, $utf8WithBom)
+    $installerBootstrapBytes = [System.IO.File]::ReadAllBytes($InstallerBootstrap)
+    if ($installerBootstrapBytes.Length -lt 3 -or
+        $installerBootstrapBytes[0] -ne 0xEF -or
+        $installerBootstrapBytes[1] -ne 0xBB -or
+        $installerBootstrapBytes[2] -ne 0xBF) {
+        $bootstrapContentBytes = [System.IO.File]::ReadAllBytes($InstallerBootstrap)
+        $bootstrapWithBom = New-Object byte[] ($bootstrapContentBytes.Length + 3)
+        $bootstrapWithBom[0] = 0xEF
+        $bootstrapWithBom[1] = 0xBB
+        $bootstrapWithBom[2] = 0xBF
+        [Array]::Copy($bootstrapContentBytes, 0, $bootstrapWithBom, 3, $bootstrapContentBytes.Length)
+        [System.IO.File]::WriteAllBytes($InstallerBootstrap, $bootstrapWithBom)
+    }
+    $validatedInstallerBootstrap = [System.IO.File]::ReadAllText($InstallerBootstrap)
+    if ($validatedInstallerBootstrap -cmatch '(?m)^\s*(?:Write-Step|Write-Host)\b.*(?:MedBuddy|medbuddy|Aether study)') {
+        throw 'Installer bootstrap still contains an inconsistent user-visible product label.'
+    }
+    if ($installerBootstrapText -cmatch '(?m)^\s*(?:Write-Step|Write-Host)\b.*(?:MedBuddy|medbuddy|Aether study)') {
+        throw 'Installer bootstrap still contains a non-Aether Study product label in user-visible output.'
+    }
     Invoke-Checked -FilePath (Join-Path $BackendPackage 'runtime\node\node.exe') -Arguments @(
         (Join-Path $BackendPackage 'dist\index.js'), '--version'
     ) -WorkingDirectory $BackendPackage

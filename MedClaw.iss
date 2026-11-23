@@ -1,4 +1,4 @@
-#define MyAppName "Aether study"
+#define MyAppName "Aether Study"
 #define MyAppVersion "1.2.3-2"
 #define MyAppPublisher "AetherMED"
 #define MyAppExeName "AetherStudy.exe"
@@ -16,7 +16,7 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\AetherStudy
 UsePreviousAppDir=yes
-DefaultGroupName=Aether study
+DefaultGroupName=Aether Study
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
@@ -56,15 +56,15 @@ Name: "{code:GetDataRoot}"
 Name: "{code:GetDataRoot}\logs"
 
 [Icons]
-Name: "{group}\Aether study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"
+Name: "{group}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"
 Name: "{group}\Start OpenClaw Backend"; Filename: "{app}\tools\Start-AetherStudy-Backend.cmd"; WorkingDir: "{app}\tools"
-Name: "{autodesktop}\Aether study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; Tasks: desktopicon
+Name: "{autodesktop}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; Tasks: desktopicon
 
 [Run]
 ; Qt 6 MSVC builds require the VC++ runtime even when backend installation is skipped.
 ; Always run the redistributable installer; it is idempotent and remains silent.
 Filename: "{app}\client\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "正在安装 Microsoft Visual C++ 运行库..."; Flags: waituntilterminated runhidden
-Filename: "{app}\client\{#MyAppExeName}"; Description: "启动 Aether study"; WorkingDir: "{code:GetDataRoot}"; Flags: nowait postinstall runasoriginaluser skipifsilent
+Filename: "{app}\client\{#MyAppExeName}"; Description: "启动 Aether Study"; WorkingDir: "{code:GetDataRoot}"; Flags: nowait postinstall runasoriginaluser skipifsilent
 ; postinstall runs after ssPostInstall deployment and is skipped if a reboot is needed.
 Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; Flags: nowait postinstall runasoriginaluser; Check: ShouldAutoStartApplication
 
@@ -161,7 +161,7 @@ var
 begin
   OptionsForm := CreateCustomForm();
   try
-    OptionsForm.Caption := '卸载 Aether study';
+    OptionsForm.Caption := '卸载 Aether Study';
     OptionsForm.ClientWidth := ScaleX(380);
     OptionsForm.ClientHeight := ScaleY(175);
 
@@ -355,7 +355,7 @@ begin
 
   if ResultCode <> 0 then
     Result :=
-      '无法停止正在运行的 Aether study 后台服务。' + #13#10 +
+      '无法停止正在运行的 Aether Study 后台服务。' + #13#10 +
       '请查看日志：' + StopLogPath;
 end;
 
@@ -378,7 +378,7 @@ begin
     end;
 
     DeleteFile(ExpandConstant('{app}\.skip-backend'));
-    WizardForm.StatusLabel.Caption := '正在部署 MedBuddy 预构建服务（零 build、包内 Node）...';
+    WizardForm.StatusLabel.Caption := '正在部署 Aether Study 预构建服务（零 build、包内 Node）...';
     PowerShellArgs :=
       '-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' +
       ExpandConstant('{app}\tools\bootstrap.ps1') + '" -InstallRoot "' +
