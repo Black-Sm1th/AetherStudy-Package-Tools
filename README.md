@@ -52,7 +52,7 @@
 .\package-all.ps1 -Edition ImagingChoose
 ```
 
-主版本输出到 `output`，影像 C 端输出到 `output-imaging-c`，影像 B 端输出到 `output-imaging-choose`。各版本使用独立的客户端构建目录、客户端载荷和打包计数，后端沿用共享的生产构建目录。
+主版本输出到 `output`，影像 C 端输出到 `output-imaging-c`，影像 B 端输出到 `output-imaging-b-choose`。各版本使用独立的客户端构建目录、客户端载荷和打包计数，后端沿用共享的生产构建目录。
 
 完整打包会依次执行后端 `pnpm install`、`pnpm build`、生产包生成、客户端构建和安装器编译。
 
@@ -63,7 +63,7 @@
 - 主版本第一次打包：`AetherStudy-Setup-1.2.3-1-x64.exe`
 - 主版本第二次打包：`AetherStudy-Setup-1.2.3-2-x64.exe`
 - 影像 C 端第一次打包：`AetherStudy-Imaging-C-Setup-1.2.3-1-x64.exe`
-- 影像 B 端（网络可选）第一次打包：`AetherStudy-Imaging-Choose-Setup-1.2.3-1-x64.exe`
+- 影像 B 端（网络可选）第一次打包：`AetherStudy-Imaging-B-Choose-Setup-1.2.3-1-x64.exe`
 
 客户端版本发生变化后，打包次数从 `-1` 重新开始；各版本分别计数。
 
