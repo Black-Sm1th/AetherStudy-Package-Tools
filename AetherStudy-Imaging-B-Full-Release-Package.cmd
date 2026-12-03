@@ -29,7 +29,7 @@ set "RESULT=%ERRORLEVEL%"
 if not "%RESULT%"=="0" (
   echo Packaging failed with exit code %RESULT%.
 ) else (
-  echo Output directory: "%~dp0output-imaging-choose"
+  echo Output directory: "%~dp0output-imaging-b-choose"
 )
 pause
 exit /b %RESULT%

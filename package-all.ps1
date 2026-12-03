@@ -22,7 +22,8 @@ $EditionSuffix = switch ($Edition) {
     'ImagingChoose' { 'imaging-choose' }
 }
 $PackageSuffix = if ($Edition -eq 'Main') { '' } else { "-$EditionSuffix" }
-$OutputRoot = Join-Path $WorkRoot "output$PackageSuffix"
+$OutputSuffix = if ($Edition -eq 'ImagingChoose') { '-imaging-b-choose' } else { $PackageSuffix }
+$OutputRoot = Join-Path $WorkRoot "output$OutputSuffix"
 $LogRoot = Join-Path $WorkRoot 'logs'
 $IssTemplatePath = Join-Path $WorkRoot 'MedClaw.iss'
 $BuildIssPath = Join-Path $WorkRoot ('.MedClaw.build-{0}.iss' -f $PID)
@@ -546,7 +547,7 @@ try {
     $installerPrefix = switch ($Edition) {
         'Main'          { 'AetherStudy-Setup' }
         'ImagingC'      { 'AetherStudy-Imaging-C-Setup' }
-        'ImagingChoose' { 'AetherStudy-Imaging-Choose-Setup' }
+        'ImagingChoose' { 'AetherStudy-Imaging-B-Choose-Setup' }
     }
     $isccArguments += "/DClientPayloadDir=$ClientPayloadRelative"
     $isccArguments += "/DInstallerNamePrefix=$installerPrefix"
