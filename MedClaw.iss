@@ -97,12 +97,14 @@ Type: filesandordirs; Name: "{%USERPROFILE}\.openclaw-dev"; Check: ShouldPurgeAl
 Type: filesandordirs; Name: "{%USERPROFILE}\.openclaw-medbuddy"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{%USERPROFILE}\.openclaw-aetherstudy"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\AetherStudy"; Check: ShouldPurgeAllUserData
+Type: filesandordirs; Name: "{localappdata}\AetherStudy-B-imaging-choose"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\Aether_ClawDESK"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\AetherMED\Aether study"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\AetherMED"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\AETHERMIND"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{localappdata}\MedClaw"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{userappdata}\AetherStudy"; Check: ShouldPurgeAllUserData
+Type: filesandordirs; Name: "{userappdata}\AetherStudy-B-imaging-choose"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{userappdata}\Aether_ClawDESK"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{userappdata}\AetherMED\Aether study"; Check: ShouldPurgeAllUserData
 Type: filesandordirs; Name: "{userappdata}\AetherMED"; Check: ShouldPurgeAllUserData

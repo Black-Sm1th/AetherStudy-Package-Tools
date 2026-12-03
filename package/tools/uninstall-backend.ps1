@@ -143,6 +143,7 @@ if ($RemoveAllData) {
         (Join-Path $roamingAppData "openclaw"),
         (Join-Path $roamingAppData "OpenClaw"),
         (Join-Path $localAppData "AetherStudy"),
+        (Join-Path $localAppData "AetherStudy-B-imaging-choose"),
         (Join-Path $localAppData "Aether_ClawDESK"),
         (Join-Path $localAppData "AetherMED\Aether study"),
         (Join-Path $localAppData "AetherMED\AetherStudy"),
@@ -152,6 +153,7 @@ if ($RemoveAllData) {
         (Join-Path $localAppData "AETHERMIND"),
         (Join-Path $localAppData "MedClaw"),
         (Join-Path $roamingAppData "AetherStudy"),
+        (Join-Path $roamingAppData "AetherStudy-B-imaging-choose"),
         (Join-Path $roamingAppData "Aether_ClawDESK"),
         (Join-Path $roamingAppData "AetherMED\Aether study"),
         (Join-Path $roamingAppData "AetherMED\AetherStudy"),
@@ -179,7 +181,7 @@ if ($RemoveAllData) {
     # QSettings uses HKCU\Software\<organization>\<application> on Windows.
     # Remove current and historical names, but preserve unrelated AetherMED apps.
     foreach ($applicationName in @(
-        "Aether study", "Aether study Government", "AetherStudy", "Aether_ClawDESK", "ClawDESK", "MedClaw"
+        "Aether study", "Aether study Government", "Aether study B-imaging-choose", "AetherStudy", "Aether_ClawDESK", "ClawDESK", "MedClaw"
     )) {
         $settingsPath = "HKCU:\Software\AetherMED\$applicationName"
         Remove-Item -LiteralPath $settingsPath -Recurse -Force

@@ -3,16 +3,11 @@
 /output-*/
 /outputs/
 /package/client/
-/package/client-government/
-/package/client-imaging/
+/package/client-*/
 
 # Temporary client copies and build products
-/client-source-current/
-/client-source-government/
-/client-source-imaging/
-/client-build-current/
-/client-build-government/
-/client-build-imaging/
+/client-source-*/
+/client-build-*/
 
 # Local package caches and logs
 /cache/

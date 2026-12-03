@@ -2,7 +2,7 @@
 param(
     [string]$BackendRoot = 'E:\openclaw\MedClaw',
     [string]$ClientRoot = 'E:\MedClaw',
-    [ValidateSet('Main', 'Government', 'Imaging')]
+    [ValidateSet('Main', 'ImagingC', 'ImagingChoose')]
     [string]$Edition = 'Main',
     [switch]$Fast,
     [switch]$Clean,
@@ -16,10 +16,13 @@ $ProgressPreference = 'SilentlyContinue'
 $WorkRoot = $PSScriptRoot
 $RepoRoot = $WorkRoot
 $EditionKey = $Edition.ToLowerInvariant()
-$IsGovernmentEdition = $Edition -eq 'Government'
-$IsImagingEdition = $Edition -eq 'Imaging'
-$EditionSuffix = if ($IsGovernmentEdition) { 'government' } elseif ($IsImagingEdition) { 'imaging' } else { 'current' }
-$OutputRoot = Join-Path $WorkRoot $(if ($IsGovernmentEdition) { 'output-government' } elseif ($IsImagingEdition) { 'output-imaging' } else { 'output' })
+$EditionSuffix = switch ($Edition) {
+    'Main'          { 'current' }
+    'ImagingC'      { 'imaging-c' }
+    'ImagingChoose' { 'imaging-choose' }
+}
+$PackageSuffix = if ($Edition -eq 'Main') { '' } else { "-$EditionSuffix" }
+$OutputRoot = Join-Path $WorkRoot "output$PackageSuffix"
 $LogRoot = Join-Path $WorkRoot 'logs'
 $IssTemplatePath = Join-Path $WorkRoot 'MedClaw.iss'
 $BuildIssPath = Join-Path $WorkRoot ('.MedClaw.build-{0}.iss' -f $PID)
@@ -29,7 +32,7 @@ $NodeRunnerPnpmModule = Join-Path $WorkRoot 'node-runner\node_modules\pnpm\bin\p
 $Iscc = Join-Path $WorkRoot 'tools\Inno\ISCC.exe'
 $ClientSource = Join-Path $WorkRoot "client-source-$EditionSuffix"
 $ClientBuild = Join-Path $WorkRoot "client-build-$EditionSuffix"
-$ClientPayloadRelative = if ($IsGovernmentEdition) { 'package\client-government' } elseif ($IsImagingEdition) { 'package\client-imaging' } else { 'package\client' }
+$ClientPayloadRelative = "package\client$PackageSuffix"
 $ClientPayload = Join-Path $WorkRoot $ClientPayloadRelative
 $ViewerPayload = Join-Path $ClientPayload 'viewer-web\dist'
 $ClientRuntimeDllRoot = Join-Path $WorkRoot 'client-runtime'
@@ -42,7 +45,7 @@ $BuildClientCmd = Join-Path $WorkRoot 'build-client-current.cmd'
 $KbToolsInstallScript = Join-Path $WorkRoot 'package\tools\install-kb-tools.mjs'
 $PwshArchive = Join-Path $WorkRoot 'cache\PowerShell-7.4.6-win-x64.zip'
 $NssmCache = Join-Path $WorkRoot 'cache\nssm.exe'
-$PackageStatePath = Join-Path $WorkRoot $(if ($IsGovernmentEdition) { 'cache\package-state-government.json' } elseif ($IsImagingEdition) { 'cache\package-state-imaging.json' } else { 'cache\package-state.json' })
+$PackageStatePath = Join-Path $WorkRoot "cache\package-state$PackageSuffix.json"
 $TotalTimer = [Diagnostics.Stopwatch]::StartNew()
 
 function Format-Duration {
@@ -540,7 +543,11 @@ try {
     if ($Fast) {
         $isccArguments += '/DFastPackage=1'
     }
-    $installerPrefix = if ($IsGovernmentEdition) { 'AetherStudy-Government-Setup' } elseif ($IsImagingEdition) { 'AetherStudy-Imaging-Setup' } else { 'AetherStudy-Setup' }
+    $installerPrefix = switch ($Edition) {
+        'Main'          { 'AetherStudy-Setup' }
+        'ImagingC'      { 'AetherStudy-Imaging-C-Setup' }
+        'ImagingChoose' { 'AetherStudy-Imaging-Choose-Setup' }
+    }
     $isccArguments += "/DClientPayloadDir=$ClientPayloadRelative"
     $isccArguments += "/DInstallerNamePrefix=$installerPrefix"
     $isccArguments += $BuildIssPath

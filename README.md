@@ -1,20 +1,16 @@
 # AetherStudy 打包工具
 
-双击 `AetherStudy-OneClick-Package.cmd`，脚本会自动申请管理员权限并执行完整打包。
+双击对应的 `.cmd` 入口即可打包。入口会自动申请管理员权限。
 
-版本入口：
+仅支持以下三个版本：
 
-- `AetherStudy-OneClick-Package.cmd`：主版本快速打包。
-- `AetherStudy-Full-Release-Package.cmd`：主版本完整打包。
-- `AetherStudy-Government-OneClick-Package.cmd`：政务版本快速打包。
-- `AetherStudy-Government-Full-Release-Package.cmd`：政务版本完整打包。
+- 主版本：`AetherStudy-OneClick-Package.cmd` 快速打包，`AetherStudy-Full-Release-Package.cmd` 完整打包。qmake 参数为 `CONFIG+=product_c CONFIG+=network_public`。
+- C 端影像版：`AetherStudy-Imaging-C-OneClick-Package.cmd` 快速打包，`AetherStudy-Imaging-C-Full-Release-Package.cmd` 完整打包。手机号登录，固定公网。qmake 参数为 `CONFIG+=product_c CONFIG+=tenant_imaging CONFIG+=network_public`。
+- B 端影像版：`AetherStudy-Imaging-B-OneClick-Package.cmd` 快速打包，`AetherStudy-Imaging-B-Full-Release-Package.cmd` 完整打包。账号密码登录时可选公网或内网。qmake 参数为 `CONFIG+=product_b CONFIG+=tenant_imaging CONFIG+=network_choose`。
 
-影像版打包入口：
+快速打包会在有变更或缺少产物时重建，未变化时可复用。完整打包会强制重新构建后端和客户端，并使用最大压缩。同一版本的两种模式共用输出目录和打包计数。
 
-- AetherStudy-Imaging-OneClick-Package.cmd：影像版本快速打包。
-- AetherStudy-Imaging-Full-Release-Package.cmd：影像版本完整打包。
-
-也可在 PowerShell 中执行 package-all.ps1 -Edition Imaging。影像版使用客户端工程的 CONFIG+=edition_imaging，安装包文件名以 AetherStudy-Imaging-Setup- 开头。快速脚本按影像版本独立的源码指纹复用或重建后端/客户端；完整脚本重建两者并使用最大压缩。影像版输出到 output-imaging，客户端构建目录、安装载荷和版本计数缓存均与主版本、政务版本隔离。
+构建目录和打包计数相互独立不代表安装后可以并存：目前各 Windows 安装包使用同一个 AppId 和安装目录，新安装的版本会覆盖或升级已有版本。
 
 ## 目录
 
@@ -41,30 +37,28 @@
 .\package-all.ps1 -BackendRoot "E:\openclaw\MedClaw" -ClientRoot "E:\MedClaw"
 ```
 
-也可以直接指定版本：
+也可以在管理员 PowerShell 中直接指定版本：
 
 ```powershell
 .\package-all.ps1 -Edition Main
-.\package-all.ps1 -Edition Government
-.\package-all.ps1 -Edition Imaging
+.\package-all.ps1 -Edition ImagingC
+.\package-all.ps1 -Edition ImagingChoose
 ```
 
-主版本安装包输出到 `output`，政务版本输出到 `output-government`，影像版本输出到 `output-imaging`。三个版本使用独立的客户端构建目录、安装载荷和快速打包缓存。
+主版本输出到 `output`，影像 C 端输出到 `output-imaging-c`，影像 B 端输出到 `output-imaging-choose`。各版本使用独立的客户端构建目录、客户端载荷和打包计数，后端沿用共享的生产构建目录。
 
 完整打包会依次执行后端 `pnpm install`、`pnpm build`、生产包生成、客户端构建和安装器编译。
 
 ## 安装包命名
 
-影像版首包命名示例：AetherStudy-Imaging-Setup-1.2.3-1-x64.exe。影像版拥有独立的打包计数状态。
-
 安装包版本取自客户端 `updatecontroller.cpp` 中的客户端版本号，末尾用横杠追加当前客户端版本的打包次数，不再使用日期。例如客户端版本为 `v1.2.3` 时：
 
 - 主版本第一次打包：`AetherStudy-Setup-1.2.3-1-x64.exe`
 - 主版本第二次打包：`AetherStudy-Setup-1.2.3-2-x64.exe`
-- 政务版第一次打包：`AetherStudy-Government-Setup-1.2.3-1-x64.exe`
-- 影像版第一次打包：`AetherStudy-Imaging-Setup-1.2.3-1-x64.exe`
+- 影像 C 端第一次打包：`AetherStudy-Imaging-C-Setup-1.2.3-1-x64.exe`
+- 影像 B 端（网络可选）第一次打包：`AetherStudy-Imaging-Choose-Setup-1.2.3-1-x64.exe`
 
-客户端版本发生变化后，打包次数从 `-1` 重新开始；主版本、政务版本和影像版本分别计数。
+客户端版本发生变化后，打包次数从 `-1` 重新开始；各版本分别计数。
 
 ## 自动更新安装
 
