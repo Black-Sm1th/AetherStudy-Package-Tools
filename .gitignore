@@ -5,6 +5,11 @@
 /package/client/
 /package/client-*/
 
+# Linux ARM64 package outputs and local deployment configuration
+/linux-arm64/packaging-output/
+/linux-arm64/**/*.deb
+/linux-arm64/**/medclaw.deploy.json
+
 # Temporary client copies and build products
 /client-source-*/
 /client-build-*/
