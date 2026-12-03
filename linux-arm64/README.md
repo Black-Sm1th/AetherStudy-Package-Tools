@@ -51,3 +51,20 @@ systemctl --user status openclaw-gateway.service --no-pager
 安装程序会在安装用户的 systemd 会话可用时部署 Gateway。看到 `active (running)` 后可打开 **Aether study**。若安装时提示部署未完成，可在桌面用户的终端运行 `aetherstudy-backend-setup --deploy`，安装部署日志位于 `~/.openclaw/logs/package-install-deploy.log`。
 
 三个包使用同一个软件包名 `aetherstudy` 和安装目录 `/opt/aetherstudy`。安装会替换已有版本，切换同版本的版型时在安装命令中添加 `--reinstall`。
+
+## 卸载客户端和 Gateway
+
+三个版型共用 [卸载脚本](uninstall-aetherstudy.sh)。保存工作并退出客户端后，在目标机上用原安装用户的桌面终端执行。卸载系统文件时，脚本会调用 `sudo`。
+
+```bash
+bash ./linux-arm64/uninstall-aetherstudy.sh
+```
+
+脚本会停止并移除指向安装目录的用户级 OpenClaw Gateway，卸载 `aetherstudy` 软件包，并清理 `/opt/aetherstudy` 下的残留文件。默认保留当前用户的客户端设置、部署配置和 `~/.openclaw`。
+
+加上 `--purge-data` 会同时删除当前用户的 `~/.openclaw`、部署配置和三个版型的本地客户端数据。先用 `--dry-run` 预览涉及的路径。
+
+```bash
+bash ./linux-arm64/uninstall-aetherstudy.sh --purge-data --dry-run
+bash ./linux-arm64/uninstall-aetherstudy.sh --purge-data
+```
