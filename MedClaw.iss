@@ -8,6 +8,13 @@
 #ifndef InstallerNamePrefix
 #define InstallerNamePrefix "AetherStudy-Setup"
 #endif
+#ifdef ShortcutIconSource
+; Editions share the EXE path; separate icon paths avoid reusing another edition's cached icon.
+#define ShortcutIconFileName "AetherStudy-shortcut-" + ExtractFileName(ShortcutIconSource)
+#else
+; Keep direct compilation without the packaging script compatible.
+#define ShortcutIconFileName MyAppExeName
+#endif
 
 [Setup]
 AppId={{0BCB7B54-241B-4B2E-A13A-A77E21522197}
@@ -43,6 +50,9 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 
 [Files]
 Source: "{#ClientPayloadDir}\*"; DestDir: "{app}\client"; Excludes: "MedClaw.exe,Aether_ClawDESK.exe,*.candidate.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
+#ifdef ShortcutIconSource
+Source: "{#ShortcutIconSource}"; DestDir: "{app}\client"; DestName: "{#ShortcutIconFileName}"; Flags: ignoreversion
+#endif
 Source: "E:\openclaw\MedClaw\dist\prod\medbuddy\*"; DestDir: "{app}\runtime\backend-payload"; Excludes: "*.test.*,*.spec.*"; Flags: ignoreversion recursesubdirs createallsubdirs restartreplace
 Source: "package\tools\bootstrap.ps1"; DestDir: "{app}\tools"; Flags: ignoreversion
 Source: "package\tools\install-kb-tools.mjs"; DestDir: "{app}\tools"; Flags: ignoreversion
@@ -56,9 +66,9 @@ Name: "{code:GetDataRoot}"
 Name: "{code:GetDataRoot}\logs"
 
 [Icons]
-Name: "{group}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"
+Name: "{group}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; IconFilename: "{app}\client\{#ShortcutIconFileName}"; IconIndex: 0
 Name: "{group}\Start OpenClaw Backend"; Filename: "{app}\tools\Start-AetherStudy-Backend.cmd"; WorkingDir: "{app}\tools"
-Name: "{autodesktop}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; Tasks: desktopicon
+Name: "{autodesktop}\Aether Study"; Filename: "{app}\client\{#MyAppExeName}"; WorkingDir: "{code:GetDataRoot}"; IconFilename: "{app}\client\{#ShortcutIconFileName}"; IconIndex: 0; Tasks: desktopicon
 
 [Run]
 ; Qt 6 MSVC builds require the VC++ runtime even when backend installation is skipped.

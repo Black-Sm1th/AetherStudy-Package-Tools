@@ -35,6 +35,8 @@ $ClientSource = Join-Path $WorkRoot "client-source-$EditionSuffix"
 $ClientBuild = Join-Path $WorkRoot "client-build-$EditionSuffix"
 $ClientPayloadRelative = "package\client$PackageSuffix"
 $ClientPayload = Join-Path $WorkRoot $ClientPayloadRelative
+$shortcutIconAsset = if ($Edition -eq 'Main') { 'images\icon.ico' } else { 'images\icon-dark.ico' }
+$ShortcutIconSource = Join-Path $ClientRoot $shortcutIconAsset
 $ViewerPayload = Join-Path $ClientPayload 'viewer-web\dist'
 $ClientRuntimeDllRoot = Join-Path $WorkRoot 'client-runtime'
 $ClientRuntimeDlls = @('libcrypto-1_1-x64.dll', 'libssl-1_1-x64.dll')
@@ -275,6 +277,8 @@ try {
     New-Item -ItemType Directory -Path (Split-Path -Parent $PackageStatePath) -Force | Out-Null
     Assert-Path $IssTemplatePath 'Inno Setup project'
     Assert-Path $Iscc 'Inno Setup compiler'
+    Assert-Path $ShortcutIconSource 'Client shortcut icon'
+    $ShortcutIconSource = (Resolve-Path -LiteralPath $ShortcutIconSource).ProviderPath
     Assert-Path $NodeRunner 'Bundled Node runner'
     Assert-Path $NodeRunnerPnpm 'Bundled pnpm launcher'
     Assert-Path $NodeRunnerPnpmModule 'Bundled pnpm module'
@@ -551,6 +555,7 @@ try {
     }
     $isccArguments += "/DClientPayloadDir=$ClientPayloadRelative"
     $isccArguments += "/DInstallerNamePrefix=$installerPrefix"
+    $isccArguments += "/DShortcutIconSource=$ShortcutIconSource"
     $isccArguments += $BuildIssPath
     Invoke-Checked -FilePath $Iscc -Arguments $isccArguments -WorkingDirectory $RepoRoot
 
