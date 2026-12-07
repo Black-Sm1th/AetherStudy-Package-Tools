@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Windows x64 | 仓库根目录下的 AetherStudy `.cmd` 脚本 | `.exe` |
 | Linux ARM64 | `linux-arm64/` 下的 Bash 脚本，见 [Linux ARM64 打包说明](linux-arm64/README.md) | `.deb` |
+| macOS arm64 | `macos-arm64/` 下的三个版本入口与卸载脚本，见 [macOS arm64 打包说明](macos-arm64/README.md) | `.pkg` |
 
 ## Windows x64
 
