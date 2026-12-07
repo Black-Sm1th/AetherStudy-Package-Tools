@@ -54,6 +54,8 @@ for file in "$CLIENT_ROOT/MedClaw.pro" "$CLIENT_ROOT/updatecontroller.cpp" \
 done
 [[ -x "$QT_ROOT/bin/qmake" && -x "$QT_ROOT/bin/macdeployqt" ]] || die "找不到 Qt 构建工具：$QT_ROOT/bin"
 [[ -x "$NODE_BIN" && -x "$PNPM_BIN" && -x "$NPM_BIN" ]] || die '请通过 NODE_BIN、PNPM_BIN 和 NPM_BIN 指定可执行的 Node.js、pnpm 和 npm。'
+NODE_BIN_DIR=$(cd "$(dirname "$NODE_BIN")" && pwd)
+export PATH="$NODE_BIN_DIR:$PATH"
 "$NODE_BIN" -e 'const [major, minor] = process.versions.node.split(".").map(Number); if (process.platform !== "darwin" || process.arch !== "arm64" || major < 22 || (major === 22 && minor < 16)) process.exit(1)' || die '需要 macOS arm64 Node.js 22.16.0 或更新版本。'
 EXPECTED_PNPM=$("$NODE_BIN" -p 'require(process.argv[1]).packageManager.replace(/^pnpm@/, "")' "$BACKEND_SOURCE_ROOT/package.json")
 [[ $("$PNPM_BIN" --version) == "$EXPECTED_PNPM" ]] || die "后端要求 pnpm $EXPECTED_PNPM，请设置 PNPM_BIN。"
